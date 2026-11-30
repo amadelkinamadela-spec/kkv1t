@@ -2,9 +2,11 @@ from contextlib import closing
 from datetime import datetime, timedelta, timezone
 from hmac import compare_digest
 from ipaddress import ip_address
+import logging
 from os import environ
 from pathlib import Path
 import sqlite3
+import sys
 
 from flask import Flask, Response, abort, render_template, request
 from waitress import serve
@@ -57,11 +59,13 @@ def home():
     if request.method == "GET":
         address = visitor_ip()
         if address:
+            visited_at = datetime.now(timezone.utc)
             with closing(sqlite3.connect(DATABASE)) as db, db:
                 db.execute(
                     "INSERT INTO visits (visited_at, ip) VALUES (?, ?)",
-                    (datetime.now(timezone.utc).isoformat(timespec="seconds"), address),
+                    (visited_at.isoformat(timespec="seconds"), address),
                 )
+            app.logger.info("%s  IP %s", visited_at.astimezone(DISPLAY_ZONE).isoformat(timespec="seconds"), address)
     return render_template("index.html")
 
 
@@ -117,5 +121,6 @@ def health():
 
 
 if __name__ == "__main__":
+    logging.basicConfig(level=logging.INFO, stream=sys.stdout, format="%(message)s")
     init_db()
     serve(app, host="0.0.0.0" if ON_RAILWAY else "127.0.0.1", port=int(environ.get("PORT", "8080")))
