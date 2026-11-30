@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Журнал посещений · kkv1t</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='site.css') }}">
+</head>
+<body>
+  <main class="journal">
+    <h1>Журнал посещений</h1>
+    {% if entries %}
+      <table>
+        <thead>
+          <tr><th scope="col">Время (UTC+5)</th><th scope="col">IP-адрес</th></tr>
+        </thead>
+        <tbody>
+          {% for time, ip in entries %}
+            <tr>
+              <td><time datetime="{{ time.isoformat() }}">{{ time.strftime('%d.%m.%Y %H:%M:%S') }}</time></td>
+              <td><code>{{ ip }}</code></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% elif not paged %}
+      <p>Пока нет посещений.</p>
+    {% else %}
+      <p>Более ранних записей нет.</p>
+    {% endif %}
+    {% if older or paged %}
+      <nav class="journal-pages" aria-label="Страницы журнала">
+        {% if paged %}<a href="{{ url_for('journal') }}">К новым записям</a>{% endif %}
+        {% if older %}<a href="{{ url_for('journal', before=older) }}">Более ранние записи</a>{% endif %}
+      </nav>
+    {% endif %}
+  </main>
+</body>
+</html>

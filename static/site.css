@@ -1,0 +1,94 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  background: #131117;
+  color: #f4f0fa;
+}
+
+body {
+  margin: 0;
+}
+
+.cover {
+  position: relative;
+}
+
+.cover-main {
+  display: grid;
+  min-height: 100vh;
+  min-height: 100svh;
+  place-items: center;
+}
+
+.nickname {
+  margin: 0;
+  font-size: min(35vw, 57vh);
+  font-size: min(35vw, 57svh);
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  line-height: 0.88;
+}
+
+.nickname a {
+  display: block;
+  color: #dbccff;
+  text-decoration: none;
+}
+
+.nickname a:hover {
+  color: #f4f0fa;
+}
+
+a:focus-visible {
+  outline: 2px solid #dbccff;
+  outline-offset: 0.3rem;
+}
+
+.notice {
+  position: absolute;
+  inset: auto 1rem max(1.25rem, env(safe-area-inset-bottom)) 1rem;
+  color: #c1bacd;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: center;
+}
+
+.journal {
+  max-width: 46rem;
+  margin-inline: auto;
+  padding: 3rem 1rem;
+}
+
+.journal h1 {
+  margin: 0 0 1.75rem;
+  font-size: clamp(1.75rem, 5vw, 3rem);
+}
+
+.journal table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.journal th,
+.journal td {
+  padding: 0.75rem 0.5rem;
+  border-bottom: 1px solid #423b4d;
+  vertical-align: top;
+}
+
+.journal code {
+  overflow-wrap: anywhere;
+  font-size: 0.875rem;
+}
+
+.journal-pages {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.5rem;
+  margin-top: 1.5rem;
+}
+
+.journal a {
+  color: #dbccff;
+}
